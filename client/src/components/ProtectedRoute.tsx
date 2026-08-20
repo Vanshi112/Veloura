@@ -1,3 +1,4 @@
+import React from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
@@ -9,11 +10,15 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const { loading, isAuthenticated } = useAuth();
 
   if (loading) {
-    return <h1>Loading...</h1>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500 font-medium">
+        Loading...
+      </div>
+    );
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   return children;

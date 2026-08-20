@@ -18,8 +18,6 @@
 
     "moduleResolution": "node",
 
-    "types": ["node"],
-
     "sourceMap": true,
 
     "ignoreDeprecations": "6.0"

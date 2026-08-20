@@ -16,10 +16,11 @@
     "mongoose",
     "jwt"
   ],
-  "author": "Aditya Jareda",
+  "author": "Vanshika Sharma",
   "license": "MIT",
   "dependencies": {
     "@google/genai": "^2.11.0",
+    "bcryptjs": "^3.0.2",
     "cloudinary": "^2.10.0",
     "compression": "^1.8.1",
     "cookie-parser": "^1.4.7",
@@ -34,6 +35,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
