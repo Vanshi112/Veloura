@@ -1,4 +1,3 @@
-Yes — **copy everything below and paste it directly into your `README.md`**.
 
 # 👗 Veloura — AI-Powered Digital Wardrobe
 
