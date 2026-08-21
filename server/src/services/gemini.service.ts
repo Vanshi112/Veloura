@@ -125,7 +125,7 @@ export const analyzeClothing = async (
     }
 
     const ai = new GoogleGenAI({ apiKey });
-    const modelName = "models/gemini-3.5-flash";
+    const modelName = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
     console.log("========== GEMINI REQUEST ==========");
     console.log("Model:", modelName);
@@ -217,8 +217,8 @@ export const analyzeClothing = async (
       confidence: typeof parsed.confidence === "number" ? parsed.confidence : 0.95,
     };
   } catch (error) {
-    console.error("Gemini Vision Analysis Error (Fatal):", error);
-    throw error;
+    console.error("Gemini Vision Analysis Warning (using fallback metadata):", error);
+    return getFallbackMetadata();
   }
 };
 
