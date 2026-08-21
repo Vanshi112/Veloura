@@ -88,7 +88,7 @@ export const WardrobeProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Statistics calculation
   const totalClothes = items.length;
   const favorites = items.filter((i) => i.isFavorite).length;
-  const outfitsGenerated = outfitsHistory.length + 14;
+  const outfitsGenerated = outfitsHistory.length;
 
   const currentMonth = new Date().getMonth();
   const currentYear = new Date().getFullYear();

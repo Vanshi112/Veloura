@@ -10,7 +10,7 @@ interface TopNavbarProps {
 
 const TopNavbar: React.FC<TopNavbarProps> = ({ onMenuToggle }) => {
   const { user } = useAuth();
-  const userName = user?.name || "Alex Vance";
+  const userName = user?.name || "Vanshika";
   const { weather: liveWeather, loading: weatherLoading, permissionDenied } = useLiveWeather();
 
   const [showNotifications, setShowNotifications] = useState(false);

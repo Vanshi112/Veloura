@@ -10,7 +10,7 @@ import { useAuth } from "../context/AuthContext";
 const Dashboard: React.FC = () => {
   const { stats, insights, categoryBreakdown, recentUploads } = useWardrobe();
   const { user } = useAuth();
-  const userName = user?.name || "Alex Vance";
+  const userName = user?.name || "Vanshika";
 
   return (
     <DashboardLayout>
