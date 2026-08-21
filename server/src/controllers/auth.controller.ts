@@ -5,6 +5,16 @@ import jwt from "jsonwebtoken";
 import { AuthRequest } from "../types/auth.types";
 import { uploadImage } from "../services/cloudinary.service";
 
+const getCookieOptions = () => {
+  const isProduction = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? ("none" as const) : ("lax" as const),
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  };
+};
+
 export const signup = async (req: Request, res: Response) => {
   try {
     const { name, email, password } = req.body;
@@ -32,16 +42,12 @@ export const signup = async (req: Request, res: Response) => {
       { expiresIn: "7d" }
     );
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie("token", token, getCookieOptions());
 
     return res.status(201).json({
       message: "User created successfully",
       user: userWithoutPassword,
+      token,
     });
   } catch (error) {
     console.error(error);
@@ -77,16 +83,12 @@ export const login = async (req: Request, res: Response) => {
 
     const { password: _, ...userWithoutPassword } = user.toObject();
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.cookie("token", token, getCookieOptions());
 
     return res.status(200).json({
       message: "Login Successful",
       user: userWithoutPassword,
+      token,
     });
   } catch (error) {
     console.error(error);
@@ -191,11 +193,7 @@ export const uploadAvatar = async (req: AuthRequest, res: Response) => {
 
 export const logout = async (req: Request, res: Response) => {
   try {
-    res.clearCookie("token", {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
-    });
+    res.clearCookie("token", getCookieOptions());
 
     return res.status(200).json({
       message: "Logout Successful",

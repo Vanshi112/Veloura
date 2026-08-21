@@ -21,7 +21,7 @@ Users can upload images of their clothes, and **Google Gemini Vision** automatic
 * 🧠 Rule-based recommendation engine with confidence scoring
 * 🔒 Protected routes and user-specific wardrobe access
 
----
+
 
 ## 🧠 How It Works
 

@@ -75,6 +75,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const login = async (email: string, password: string) => {
     try {
       const res = await api.post("/auth/login", { email, password });
+      if (res.data?.token) {
+        localStorage.setItem("veloura_token", res.data.token);
+      }
       if (res.data?.user) {
         setUser(res.data.user);
       } else {
@@ -88,6 +91,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const signup = async (name: string, email: string, password: string): Promise<User | null> => {
     try {
       const res = await api.post("/auth/signup", { name, email, password });
+      if (res.data?.token) {
+        localStorage.setItem("veloura_token", res.data.token);
+      }
       if (res.data?.user) {
         setUser(res.data.user);
         return res.data.user;
@@ -103,6 +109,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       await api.post("/auth/logout").catch(() => {});
     } catch {}
     localStorage.removeItem("veloura_user");
+    localStorage.removeItem("veloura_token");
     setUser(null);
   };
 
