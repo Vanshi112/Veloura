@@ -78,6 +78,9 @@ const Upload: React.FC = () => {
     const url = URL.createObjectURL(file);
     setPreviewUrl(url);
 
+    const defaultTitle = file.name ? file.name.split('.')[0].replace(/[-_]/g, ' ') : "New Garment";
+    setName(defaultTitle);
+
     simulateProgress();
     setIsAnalyzing(true);
     setAnalysisDone(false);
@@ -85,7 +88,7 @@ const Upload: React.FC = () => {
     try {
       const result = await analyzeImage(file);
       setUploadedItemId(result.id);
-      setName(result.name || (result.subcategory ? `${result.color} ${result.subcategory}` : file.name.split('.')[0]));
+      setName(result.name || (result.subcategory ? `${result.color} ${result.subcategory}` : defaultTitle));
       setCategory(result.category);
       setSubcategory(result.subcategory);
       setColor(result.color);
@@ -144,9 +147,11 @@ const Upload: React.FC = () => {
       return;
     }
 
+    const finalName = name.trim() || subcategory.trim() || `${color || 'Classic'} ${category || 'Item'}`;
+
     if (uploadedItemId) {
       updateClothing(uploadedItemId, {
-        name: name || "New Garment",
+        name: finalName || "New Garment",
         category,
         subcategory: subcategory || "Garment",
         color: color || "Indigo",
@@ -325,7 +330,6 @@ const Upload: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Midnight Silk Indigo Blazer"
-                    required
                     className="w-full rounded-2xl border border-slate-200 bg-slate-50/60 px-4 py-2.5 text-xs font-medium text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none"
                   />
                 </div>
